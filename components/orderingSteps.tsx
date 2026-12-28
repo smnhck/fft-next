@@ -7,7 +7,7 @@ const STEPS = [
   {
     number: '2',
     title: 'Kontakt aufnehmen',
-    description: 'Schreib mir per WhatsApp oder über das Kontaktformular.',
+    description: 'Schreib mir per WhatsApp oder ruf gerne an',
   },
   {
     number: '3',
@@ -17,7 +17,7 @@ const STEPS = [
   {
     number: '4',
     title: 'Genießen',
-    description: 'Ich fabriziere Dein Traumtörtchen und Du holst es frisch ab.',
+    description: 'Ich fabriziere Deine Traumtorte und Du holst sie frisch ab.',
   },
 ]
 
@@ -29,7 +29,7 @@ export default function OrderingSteps() {
           So einfach geht&apos;s
         </h2>
         <p className="text-gray-500 mb-14 max-w-xl mx-auto">
-          In nur vier Schritten zu Deinem individuellen Traumtörtchen.
+          In nur vier Schritten zu Deiner individuellen Traumtorte.
         </p>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {STEPS.map((step) => (

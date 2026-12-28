@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { SOCIAL_LINKS } from '@/lib/constants'
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '@/lib/constants'
 
 export const metadata: Metadata = {
   title: 'Kontakt',
   description:
-    'Kontaktiere Franzi für deine individuelle Tortenbestellung. Per WhatsApp, E-Mail oder Kontaktformular.',
+    'Kontaktiere Franzi für deine individuelle Tortenbestellung. Per WhatsApp, E-Mail oder Telefon.',
 }
 
 const CONTACT_CARDS = [
@@ -37,8 +37,8 @@ const CONTACT_CARDS = [
       </svg>
     ),
     label: 'E-Mail',
-    value: 'info@franzis-fabelhafte-toertchen.de',
-    href: 'mailto:info@franzis-fabelhafte-toertchen.de',
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
 ] as const
 

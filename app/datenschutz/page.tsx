@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getStaticPage } from '@/lib/api'
+import { CONTACT_EMAIL } from '@/lib/constants'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ export default async function Datenschutz() {
                 Franzis fabelhafte Törtchen<br />
                 Meerweinstraße 12<br />
                 35394 Gießen<br />
-                E-Mail: kontakt@franzis-fabelhafte-törtchen.de<br />
+                E-Mail: {CONTACT_EMAIL}<br />
                 Telefon: 0177 627 4267
               </p>
             </section>

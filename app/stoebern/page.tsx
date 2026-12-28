@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import { getAllCakes } from '@/lib/api'
 import CakesGallery from '@/components/molecules/cakesGallery'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'Stöbern',
-  description: 'Entdecke Franzis Kreationen: Torten, Cupcakes, Hefegebäck, Kekse, Cake Pops und Hochzeitstorten.',
+  description: 'Entdecke Franzis Kreationen: Torten, Cupcakes, Hefegebäck, Cake Pops und Hochzeitstorten.',
 }
 
 export default async function Stoebern() {

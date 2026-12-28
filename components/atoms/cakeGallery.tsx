@@ -57,6 +57,7 @@ export default function CakeGallery({ images, title }: CakeGalleryProps) {
             width={800}
             height={600}
             className="w-full"
+            sizes="(max-width: 768px) 100vw, 560px"
             priority
           />
         </div>
@@ -73,7 +74,15 @@ export default function CakeGallery({ images, title }: CakeGalleryProps) {
                   className="aspect-square rounded-md overflow-hidden bg-gray-100 cursor-pointer relative"
                   onClick={() => setLightboxIndex(i + 1)}
                 >
-                  <CakeImage src={src} alt={alt} width={300} height={300} fill className="object-cover" />
+                  <CakeImage
+                    src={src}
+                    alt={alt}
+                    width={300}
+                    height={300}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 33vw, 184px"
+                  />
                 </div>
               )
             })}
@@ -91,6 +100,7 @@ export default function CakeGallery({ images, title }: CakeGalleryProps) {
                   height={300}
                   fill
                   className="object-cover"
+                  sizes="(max-width: 768px) 33vw, 184px"
                 />
                 <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white text-lg font-bold">
                   +{overflowCount}

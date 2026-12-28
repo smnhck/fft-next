@@ -22,7 +22,13 @@ export default function CakeCard({ cake }: CakeCardProps) {
       <Link href={href} className="block">
         <div className="relative aspect-square overflow-hidden bg-gray-100">
           {image ? (
-            <CakeImage src={image.src} alt={image.alt} width={600} height={600} />
+            <CakeImage
+              src={image.src}
+              alt={image.alt}
+              width={600}
+              height={600}
+              sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, 288px"
+            />
           ) : null}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300" />
         </div>

@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation'
 import { getAllCategories, getCakesByCategory, getAllCakes } from '@/lib/api'
 import CakesGallery from '@/components/molecules/cakesGallery'
 
+export const dynamicParams = true
+export const revalidate = 3600
+
 export async function generateStaticParams() {
   const categories = await getAllCategories()
   return categories.map(cat => ({ category: cat.slug }))
@@ -19,6 +22,7 @@ export async function generateMetadata({
   return {
     title,
     description: `Entdecke Franzis ${title} — handgemacht in Gießen mit Liebe und Leidenschaft.`,
+    ...(category ? { alternates: { canonical: `/stoebern/${category.slug}` } } : {}),
   }
 }
 
