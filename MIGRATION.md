@@ -35,13 +35,16 @@ Last updated: 2026-12-28
 - [x] Tailwind typography plugin installed, so `prose` classes work
 - [ ] Look over the text pages (AGB, Datenschutz, Über mich) in the browser, as their formatting has changed
 - [x] Kontakt page description no longer mentions a "Kontaktformular"
+- [x] Category filter is also shown on mobile
 
 ## 3. Go-live
 
 - [x] Commit the open work (branch `website-migration`)
-- [ ] Push the branch and merge it into `main`
+- [x] Push the branch and merge it into `main` (PR #1, 2026-12-30)
 - [ ] Contentful webhook to `/api/revalidate`, with `CONTENTFUL_REVALIDATE_SECRET` in Vercel and `.env`
-- [ ] Check the Vercel project: environment variables, domain, preview deployment
+- [x] Vercel deployment tested (https://fft-next.vercel.app, 2026-12-30): all cake pages, old URLs, sorting and 404s OK
+- [ ] Check that a push to GitHub starts a Vercel build automatically
+- [ ] Add the domain in Vercel
 - [ ] Franzi reviews the preview, including Impressum, Datenschutz and AGB
 - [ ] Final content sync, if the live site has changed again
 - [ ] Switch DNS. Only after the final sync, because images are downloaded from the old site. Keep the mail records.
@@ -52,7 +55,6 @@ Last updated: 2026-12-28
 - [ ] Clean up the 368 unused Cloudinary images. `--delete-removed-images` no longer finds them after the import; compare the Contentful backup with the current content instead.
 - [ ] Upgrade Node 18 and Next 14
 - [ ] Clean up old scripts and logs, replace the default README
-- [ ] Show the category filter on mobile (currently hidden)
 
 ## Open questions
 

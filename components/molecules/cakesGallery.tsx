@@ -23,10 +23,10 @@ export default function CakesGallery({ cakes, showCategoryFilter = true }: { cak
 
   return (
     <div>
-      <div className="backdrop-blur-sm bg-white/60 rounded-lg p-3 flex gap-3 items-center mb-6">
-        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Suche" className="flex-1 p-2 rounded border" />
+      <div className="backdrop-blur-sm bg-white/60 rounded-lg p-3 flex flex-wrap sm:flex-nowrap gap-3 items-center mb-6">
+        <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Suche" aria-label="Suche" className="flex-1 min-w-0 p-2 rounded border" />
         {showCategoryFilter && (
-          <select value={category} onChange={(e) => setCategory(e.target.value)} className="p-2 rounded border hidden sm:block">
+          <select value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Kategorie" className="order-last w-full sm:order-none sm:w-auto p-2 rounded border">
             <option value="">Alle Kategorien</option>
             {categories.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
