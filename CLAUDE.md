@@ -29,6 +29,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Requires in `.env`: `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ACCESS_TOKEN`, `CONTENTFUL_PREVIEW_ACCESS_TOKEN`.
 
+## Cloudinary Conventions
+
+When uploading images to Cloudinary:
+- **Folder**: `fft/{category-slug}/` (e.g., `fft/torten-und-toertchen/`)
+- **Display name**: descriptive name in German (e.g., "Mango-Stracciatella-Torte")
+- **Context**: `alt={alt text}|caption={cake name}|cake_slug={slug}`
+- **Tags**: `[{category-slug}, {cake-slug}]` — enables filtering by category or individual cake in the media library
+
 ## Key Conventions
 
 - Path alias: `@/*` maps to project root (e.g., `@/lib/api`, `@/components/...`)

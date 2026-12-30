@@ -11,9 +11,10 @@ interface CakeImageProps {
   priority?: boolean
   className?: string
   crop?: string
+  sizes?: string
 }
 
-export default function CakeImage({ width, height, src, alt, fill, priority, className, crop = 'fill' }: CakeImageProps) {
+export default function CakeImage({ width, height, src, alt, fill, priority, className, crop = 'fill', sizes }: CakeImageProps) {
   // Extract Cloudinary public ID from full Cloudinary URLs, otherwise use as-is
   const cloudinaryRegex = /\/upload\/(?:[a-z_]+\/)*(?:v\d+\/)?(.+?)(?:\.[a-z]+)?$/
   const match = src.match(cloudinaryRegex)
@@ -28,6 +29,7 @@ export default function CakeImage({ width, height, src, alt, fill, priority, cla
       crop={crop as any}
       gravity="auto"
       {...(priority ? { priority } : {})}
+      {...(sizes ? { sizes } : {})}
       {...(className ? { className } : {})}
       {...(isExternalUrl ? { deliveryType: 'fetch' } : {})}
     />

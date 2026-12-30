@@ -31,6 +31,7 @@ export interface Cake {
   servings?: number
   allergens?: string[]
   sortOrder?: number
+  originalDate?: string
 }
 
 export interface Testimonial {
@@ -68,6 +69,7 @@ const CAKE_LIST_FIELDS = `
   images
   featured
   sortOrder
+  originalDate
 `
 
 // Full fields including rich text description
@@ -89,6 +91,7 @@ const CAKE_FIELDS = `
   servings
   allergens
   sortOrder
+  originalDate
 `
 
 const CATEGORY_FIELDS = `
@@ -149,11 +152,12 @@ async function fetchGraphQL(
 
 // ─── Cake queries ───────────────────────────────────────────────────────────
 
-export async function getAllCakes(
-  limit = 100,
-  isDraftMode = false,
+// Contentful GraphQL has a complexity limit. Paginate in batches of 100.
+async function fetchCakeList(
+  where: string,
+  limit: number,
+  isDraftMode: boolean,
 ): Promise<Cake[]> {
-  // Contentful GraphQL has a complexity limit. Paginate in batches of 100.
   const batchSize = Math.min(limit, 100)
   const allItems: Cake[] = []
   let skip = 0
@@ -162,8 +166,8 @@ export async function getAllCakes(
     const res = await fetchGraphQL(
       `query {
         cakeCollection(
-          where: { slug_exists: true }
-          order: title_ASC
+          where: { ${where} }
+          order: [originalDate_DESC, sys_id_ASC]
           limit: ${batchSize}
           skip: ${skip}
           preview: ${isDraftMode}
@@ -184,28 +188,23 @@ export async function getAllCakes(
   return allItems.slice(0, limit)
 }
 
-export async function getCakesByCategory(
-  categorySlug: string,
+export async function getAllCakes(
   limit = 100,
   isDraftMode = false,
 ): Promise<Cake[]> {
-  const res = await fetchGraphQL(
-    `query {
-      cakeCollection(
-        where: {
-          slug_exists: true
-          categories: { slug: "${categorySlug}" }
-        }
-        order: sortOrder_ASC
-        limit: ${limit}
-        preview: ${isDraftMode}
-      ) {
-        items { ${CAKE_LIST_FIELDS} }
-      }
-    }`,
+  return fetchCakeList('slug_exists: true', limit, isDraftMode)
+}
+
+export async function getCakesByCategory(
+  categorySlug: string,
+  limit = 500,
+  isDraftMode = false,
+): Promise<Cake[]> {
+  return fetchCakeList(
+    `slug_exists: true, categories: { slug: "${categorySlug}" }`,
+    limit,
     isDraftMode,
   )
-  return res?.data?.cakeCollection?.items ?? []
 }
 
 export async function getFeaturedCakes(

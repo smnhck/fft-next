@@ -30,13 +30,13 @@ const nextConfig = {
       { source: '/flaumiges-hefegebaeck', destination: '/stoebern/flaumiges-hefegebaeck', permanent: true },
       { source: '/kuchen-und-muffins', destination: '/stoebern/kuchen-und-muffins', permanent: true },
       { source: '/kuchen-muffins-und-cupcakes', destination: '/stoebern/kuchen-und-muffins', permanent: true },
-      { source: '/plaetzchen-kekse-und-kleingebaeck', destination: '/stoebern/plaetzchen-kekse-und-kleingebaeck', permanent: true },
-      { source: '/plaetzchen-kekse-und-co', destination: '/stoebern/plaetzchen-kekse-und-kleingebaeck', permanent: true },
       { source: '/cake-pops', destination: '/stoebern/cake-pops', permanent: true },
-      // Removed category
+      // Removed categories
       { source: '/eiscremes-und-desserts', destination: '/stoebern', permanent: true },
-      // Old cake detail paths
-      { source: '/toertchen/:slug', destination: '/stoebern/torten-und-toertchen/:slug', permanent: true },
+      { source: '/plaetzchen-kekse-und-kleingebaeck', destination: '/stoebern', permanent: true },
+      { source: '/plaetzchen-kekse-und-co', destination: '/stoebern', permanent: true },
+      { source: '/stoebern/plaetzchen-kekse-und-kleingebaeck', destination: '/stoebern', permanent: true },
+      // Old cake detail paths (/toertchen/:slug) are handled in app/toertchen/[slug]
     ]
   },
 }

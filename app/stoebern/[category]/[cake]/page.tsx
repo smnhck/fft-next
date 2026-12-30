@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer'
 import { getCake, getAllCakes, getCakesByCategory } from '@/lib/api'
 import { SOCIAL_LINKS } from '@/lib/constants'
@@ -36,6 +36,11 @@ function MetaInfo({ servings, allergens }: { servings?: number; allergens?: stri
   )
 }
 
+// Cakes published after the last build are rendered on demand; the webhook at
+// /api/revalidate keeps existing pages fresh, with an hourly backstop.
+export const dynamicParams = true
+export const revalidate = 3600
+
 export async function generateStaticParams() {
   const cakes = await getAllCakes(500)
   return cakes
@@ -56,9 +61,13 @@ export async function generateMetadata({
   const description = cake?.teaser ?? undefined
   const img = cake?.images?.[0] as any
   const image = img?.secure_url || img?.url
+  const categorySlug = cake?.categoriesCollection?.items?.[0]?.slug
   return {
     title,
     description,
+    ...(cake && categorySlug
+      ? { alternates: { canonical: `/stoebern/${categorySlug}/${cake.slug}` } }
+      : {}),
     openGraph: {
       title,
       description,
@@ -77,6 +86,10 @@ export default async function CakePage({
   if (!cake) notFound()
 
   const category = cake.categoriesCollection?.items?.[0]
+  if (category && category.slug !== params.category) {
+    permanentRedirect(`/stoebern/${category.slug}/${cake.slug}`)
+  }
+
   const whatsappMsg = encodeURIComponent(
     `Hallo liebe Franzi, ich interessiere mich für „${cake.title}". Ich bräuchte eine Torte für folgendes Datum:`
   )
@@ -85,7 +98,7 @@ export default async function CakePage({
   // Similar cakes from same category
   let similarCakes: typeof cake[] = []
   if (category) {
-    const categoryCakes = await getCakesByCategory(category.slug)
+    const categoryCakes = await getCakesByCategory(category.slug, 5)
     similarCakes = categoryCakes
       .filter(c => c.slug !== cake.slug)
       .slice(0, 4)

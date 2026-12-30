@@ -7,6 +7,8 @@ import Testimonials from '@/components/testimonials'
 import WhatsAppCta from '@/components/whatsappCta'
 import JsonLd from '@/components/atoms/jsonLd'
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: 'Torten auf Bestellung aus Gießen',
   description:
